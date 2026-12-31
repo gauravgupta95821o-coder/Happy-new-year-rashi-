@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raashi ❤️ | Hello 2027</title>
+<style>
+:root{--pink:#ff6b9a;--rose:#ffb4cc;--cream:#fff6f8;--night:#180d2b;--lav:#c6a7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#3a1c58,#180d2b 60%);color:#fff;overflow-x:hidden}
+.stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.heart{position:absolute;bottom:-40px;color:#ff8eb4;opacity:.5;animation:float 10s linear infinite}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:22px 16px 70px}
+section{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 10px}
+.tag{letter-spacing:3px;text-transform:uppercase;color:#e7caff;font-size:.75rem}
+h1{font-size:clamp(2.5rem,10vw,5rem);line-height:1.05;margin:16px 0;color:#ffd1e2;text-shadow:0 0 24px #ff6b9a55}
+h2{font-size:clamp(1.8rem,7vw,3rem);color:#ffd1e2;margin:0 0 18px}
+p{font-size:1.05rem;line-height:1.8;color:#f7eaf8}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(90deg,#ff6b9a,#c6a7ff);color:#230f2e;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 30px #ff6b9a35;margin:10px}
+.card{width:100%;background:#ffffff0d;border:1px solid #ffffff25;border-radius:24px;padding:25px;backdrop-filter:blur(10px);box-shadow:0 15px 45px #0002}
+.bigheart{font-size:4rem;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.note{color:#d9c4e7;font-size:.88rem}
+.hidden{display:none}
+.reveal{animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.line{height:1px;background:linear-gradient(90deg,transparent,#ffb4cc,transparent);width:80%;margin:25px auto}
+footer{color:#cbb4d8;text-align:center;font-size:.85rem;padding:30px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="hearts" id="hearts"></div>
+<main>
+<section id="welcome">
+ <div class="tag">A tiny surprise for my favourite person</div>
+ <div class="bigheart">💗</div>
+ <h1>Happy New Year<br>Raashi</h1>
+ <p>Distance ho sakta hai… par tum meri har khushi ke sabse kareeb ho.</p>
+ <button onclick="showLetter()">Open your little surprise ✨</button>
+ <div class="note">Psst… isse aaram se padhna. Ye sirf tumhare liye hai.</div>
+</section>
+<section id="letter">
+ <div class="tag">A letter from my heart</div>
+ <div class="card">
+  <h2> meri Raashiii ❤️</h2>
+  <p>Ek aur saal shuru ho raha hai… aur meri sabse pyaari wish ye hai ki is saal bhi tum meri life ka hissa raho, bilkul aise hi—apni cute si smile, apni baatein aur apne pyaare se andaaz ke saath.</p>
+  <p>Kaash New Year ki raat main tumhare paas hota, tumhe saamne se wish karta aur tumhari smile dekh pata. Abhi distance hai, par mere dil mein tumhare liye jo jagah hai, woh distance se kabhi chhoti nahi hoti.</p>
+  <p>Thank you meri Raashi, meri life mein aane ke liye, mere days ko special banane ke liye aur meri ordinary si duniya mein itni saari pyaari feelings laane ke liye.</p>
+  <p>2027 mein main chahta hoon hum aur memories banayein, ek dusre ko aur achhe se samjhein, har tough day mein saath dein aur apne milne wale din ka aur besabri se wait karein.</p>
+  <div class="line"></div>
+  <p><strong>Iss naye saal mein bhi, meri favourite person tum hi ho. ❤️</strong></p>
+  <p>Happy New Year, meri pyaari Raashiii.<br>Lots of love, always 💌</p>
+ </div>
+ <button onclick="showPromise()">One more little thing… 💫</button>
+</section>
+<section id="promise">
+ <div class="tag">A little wish for us</div>
+ <h2>2027 mein…</h2>
+ <div class="card reveal">
+  <p>✨ Aur zyada hasi</p><p>💌 Aur pyaari conversations</p><p>🌙 Late-night calls aur sweet memories</p><p>🤍 Ek dusre ke liye patience aur understanding</p><p>🫶 Aur woh din jab distance sirf ek purani baat hogi</p>
+ </div>
+ <button onclick="finalSurprise()">Tap for the final surprise ❤️</button>
+ <div id="final" class="card hidden" style="margin-top:20px">
+  <div class="bigheart">💖</div>
+  <h2>You're my 2027 wish.</h2>
+  <p>Chahe saal badle, calendar badle, duniya badle…<br>meri favourite notification ab bhi tumhari hi rahegi. 🥹</p>
+  <p><strong>Happy New Year, Raashi! ❤️</strong></p>
+ </div>
+</section>
+<footer>Made with love, just for Raashi • Hello, 2027 ✨</footer>
+</main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<90;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+const hearts=document.getElementById('hearts');
+for(let i=0;i<18;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','💗'][i%3];h.style.left=Math.random()*100+'%';h.style.animationDuration=(7+Math.random()*8)+'s';h.style.animationDelay=Math.random()*8+'s';h.style.fontSize=(14+Math.random()*20)+'px';hearts.appendChild(h)}
+function showLetter(){document.getElementById('letter').scrollIntoView({behavior:'smooth'});}
+function showPromise(){document.getElementById('promise').scrollIntoView({behavior:'smooth'});}
+function finalSurprise(){let f=document.getElementById('final');f.classList.remove('hidden');f.classList.add('reveal');}
+</script>
+</body>
+</html>
